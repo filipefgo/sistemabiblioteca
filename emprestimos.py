@@ -24,6 +24,8 @@ def emprestar(usuario_id, livro_id, data=None):
     l = livros.buscar_por_id(livro_id)
     if l is None:
         raise ValueError("Livro nao encontrado")
+    if l["disponiveis"] <= 0:  # NOVO
+        raise ValueError("Livro sem copias disponiveis")  # NOVO
     if len(emprestimos_ativos_do_usuario(usuario_id)) > LIMITE_EMPRESTIMOS:
         raise ValueError("Limite de emprestimos atingido")
     l["disponiveis"] = l["disponiveis"] - 1
@@ -55,5 +57,8 @@ def devolver(emprestimo_id, data=None):
             if e["devolvido_em"] is not None:
                 raise ValueError("Emprestimo ja devolvido")
             e["devolvido_em"] = data
+            l = livros.buscar_por_id(e["livro_id"])  # NOVO
+            if l is not None:  # NOVO
+                l["disponiveis"] += 1  # NOVO
             return calcular_multa(e, data)
     raise ValueError("Emprestimo nao encontrado")

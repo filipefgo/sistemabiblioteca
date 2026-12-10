@@ -39,3 +39,7 @@ def remover_livro(livro_id):
     if livro is None:
         raise ValueError("Livro nao encontrado")
     LIVROS.remove(livro)
+
+def buscar_por_autor(termo):
+    termo = termo.lower()
+    return [l for l in LIVROS if termo in l["autor"].lower()]

@@ -1,11 +1,12 @@
 import json
+import os
 from datetime import datetime
 
 import livros
 import usuarios
 import emprestimos
 
-ARQUIVO = "dados\\biblioteca.json"
+ARQUIVO = os.path.join("dados", "biblioteca.json")
 FORMATO_DATA = "%d/%m/%Y"
 
 
